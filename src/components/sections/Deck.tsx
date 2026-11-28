@@ -186,7 +186,14 @@ export default function Deck({
                   </span>
                   <span>
                     <span className={s.k}>{kBuilt}</span>
-                    <span className={s.txt}>{p.built}</span>
+                    <span className={s.txt}>
+                      {p.built}{" "}
+                      {p.live && (
+                        <a className={s.descriptionLive} href={p.live} target="_blank" rel="noopener">
+                          Live
+                        </a>
+                      )}
+                    </span>
                   </span>
                   <span className={s.result}>
                     <span className={s.k}>{kResult}</span>
@@ -200,7 +207,7 @@ export default function Deck({
                       <span key={t}>{t}</span>
                     ))}
                   </span>
-                  {links.length > 0 && (
+                  {links.length > 0 && p.stack.length <= 8 && (
                     <span className={s.links}>
                       {links.map(([k, href]) => (
                         <a key={k} href={href} target="_blank" rel="noopener">

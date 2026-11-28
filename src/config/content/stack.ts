@@ -43,7 +43,7 @@ export const wheelGroups: WheelGroup[] = [
     name: "Backend & deployment",
     color: "blue",
     text: "white",
-    items: ["FastAPI", "Docker", "Git", "GitHub", "AI Application Deployment"].map((name) => ({ name })),
+    items: ["FastAPI", "Docker", "Git", "GitHub", "AWS EC2", "AI Application Deployment"].map((name) => ({ name })),
   },
   {
     name: "Core computer science",

@@ -128,6 +128,17 @@
   margin: -280px 0 0 -92px;
   perspective: 1400px;
 }
+/* Fit the long-stack card into the standard spotlight height after its bottom links are omitted. */
+.spot:has(.chips span:nth-child(9)) .back {
+  gap: 6px;
+  padding: 48px 16px 22px;
+}
+.spot:has(.chips span:nth-child(9)) .chips {
+  row-gap: 1px;
+}
+.spot:has(.chips span:nth-child(9)) .chips span {
+  padding-block: 2px;
+}
 .spot[data-flipped] .inner {
   transform: rotateY(180deg);
 }
@@ -298,6 +309,27 @@
   display: block;
   margin-top: 3px;
   font: 400 12px/1.42 var(--font-body);
+}
+.descriptionLive {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 4px 7px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: var(--pink);
+  color: var(--ink);
+  font: 600 10px/1 var(--font-mono);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.descriptionLive:hover,
+.descriptionLive:focus-visible {
+  background: var(--pink);
+}
+.descriptionLive:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
 }
 /* the result is the focal point: a little more room above it, big acid headline, short line under */
 .back > .result {
