@@ -96,10 +96,10 @@ export default function Finish() {
                           className={s.act}
                           href={l.href}
                           target="_blank"
-                          rel={l.me ? "me noopener" : "noopener"}
-                          aria-label={`${c.openLabel} ${l.label}`}
+                          rel={l.kind === "resume" ? "noopener noreferrer" : l.me ? "me noopener" : "noopener"}
+                          aria-label={`${l.kind === "resume" ? "VIEW" : c.openLabel} ${l.label}`}
                         >
-                          {c.openLabel} ↗
+                          {l.kind === "resume" ? "VIEW" : c.openLabel} ↗
                         </a>
                       </li>
                     ))}

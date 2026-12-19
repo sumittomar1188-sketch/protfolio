@@ -2,6 +2,7 @@ import type { SiteConfig } from "@/types/content";
 
 const url = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") || undefined;
 const email = "sumittomar1188@gmail.com";
+export const RESUME_URL = "https://drive.google.com/file/d/1DaDcqA1ZSUeauP452UZztYNQ-1FS_aN5/view?usp=sharing";
 
 export const site: SiteConfig = {
   name: { first: "Sumit", last: "Tomar", full: "Sumit Tomar" },
@@ -64,5 +65,10 @@ export const site: SiteConfig = {
       href: "https://github.com/sumittomar1188-sketch",
     },
   ],
+  resume: {
+    title: "Resume",
+    href: RESUME_URL,
+    label: "View my resume (PDF)",
+  },
   footnote: "AI/ML, agentic AI, and applications built to solve practical problems.",
 };
