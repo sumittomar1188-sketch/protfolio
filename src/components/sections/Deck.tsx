@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import type { Project, ThemeColor } from "@/types/content";
 import { labels } from "@/config/sections";
 import { motion } from "@/config/motion";
+import { Rich } from "@/lib/text";
 import DeckArt from "./DeckArt";
 import s from "./Projects.module.css";
 
@@ -59,7 +60,16 @@ export default function Deck({
     const w = spotRef.current!.offsetWidth;
     const h = spotRef.current!.offsetHeight;
     const fit = Math.min(M.maxScale, (innerHeight * M.fill) / h, (innerWidth * M.fill) / w);
-    const from = `translate(${r.left + r.width / 2 - innerWidth / 2}px, ${r.top + r.height / 2 - innerHeight / 2}px) scale(${r.width / w})`;
+    const dx = r.left + r.width / 2 - innerWidth / 2;
+    const dy = r.top + r.height / 2 - innerHeight / 2;
+    if (p.summaryOnly) {
+      const center = "translate(-50%, -50%)";
+      return {
+        from: `${center} translate(${dx}px, ${dy}px) scale(${r.width / w})`,
+        to: `${center} translate(0px, 0px) scale(${fit})`,
+      };
+    }
+    const from = `translate(${dx}px, ${dy}px) scale(${r.width / w})`;
     return { from, to: `translate(0px, 0px) scale(${fit})` };
   };
 
@@ -170,7 +180,12 @@ export default function Deck({
             <button type="button" className={s.spotClose} onClick={close}>
               ✕ {labels.deckClose}
             </button>
-            <div ref={spotRef} className={s.spot} data-flipped={flipped ? "" : undefined}>
+            <div
+              ref={spotRef}
+              className={s.spot}
+              data-flipped={flipped ? "" : undefined}
+              data-rich={p.summaryOnly ? "" : undefined}
+            >
               <div className={s.inner}>
                 {front(true)}
                 <div className={`${s.face} ${s.back}`}>
@@ -180,14 +195,16 @@ export default function Deck({
                     </strong>
                     <span className={s.category}>{p.category}</span>
                   </span>
-                  <span>
-                    <span className={s.k}>{kProblem}</span>
-                    <span className={s.txt}>{p.problem}</span>
-                  </span>
+                  {!p.summaryOnly && (
+                    <span>
+                      <span className={s.k}>{kProblem}</span>
+                      <span className={s.txt}>{p.problem}</span>
+                    </span>
+                  )}
                   <span>
                     <span className={s.k}>{kBuilt}</span>
                     <span className={s.txt}>
-                      {p.built}{" "}
+                      <Rich text={p.built} />{" "}
                       {p.live && (
                         <a className={s.descriptionLive} href={p.live} target="_blank" rel="noopener">
                           Live
@@ -195,13 +212,21 @@ export default function Deck({
                       )}
                     </span>
                   </span>
-                  <span className={s.result}>
-                    <span className={s.k}>{kResult}</span>
-                    <span className={s.num} style={{ fontSize: resultSize }}>
-                      {p.result.value}
+                  {!p.summaryOnly && (
+                    <span className={s.result}>
+                      <span className={s.k}>{kResult}</span>
+                      <span className={s.num} style={{ fontSize: resultSize }}>
+                        {p.result.value}
+                      </span>
+                      <span className={s.txt}>{p.result.unit}</span>
                     </span>
-                    <span className={s.txt}>{p.result.unit}</span>
-                  </span>
+                  )}
+                  {p.details?.map((detail) => (
+                    <span key={detail.label}>
+                      <span className={s.k}>{detail.label}</span>
+                      <span className={s.txt}>{detail.value}</span>
+                    </span>
+                  ))}
                   <span className={s.chips}>
                     {p.stack.map((t) => (
                       <span key={t}>{t}</span>

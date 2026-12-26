@@ -128,15 +128,36 @@
   margin: -280px 0 0 -92px;
   perspective: 1400px;
 }
+.spot[data-rich] {
+  height: auto;
+  min-height: 560px;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+.spot[data-rich] .inner {
+  display: grid;
+  height: auto;
+}
+.spot[data-rich] .face {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  min-height: 560px;
+}
+.spot[data-rich] .back {
+  height: max-content;
+  overflow: visible;
+  padding-bottom: 42px;
+}
 /* Fit the long-stack card into the standard spotlight height after its bottom links are omitted. */
-.spot:has(.chips span:nth-child(9)) .back {
+.spot:has(.chips span:nth-child(9)):not([data-rich]) .back {
   gap: 6px;
   padding: 48px 16px 22px;
 }
-.spot:has(.chips span:nth-child(9)) .chips {
+.spot:has(.chips span:nth-child(9)):not([data-rich]) .chips {
   row-gap: 1px;
 }
-.spot:has(.chips span:nth-child(9)) .chips span {
+.spot:has(.chips span:nth-child(9)):not([data-rich]) .chips span {
   padding-block: 2px;
 }
 .spot[data-flipped] .inner {

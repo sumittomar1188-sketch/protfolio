@@ -111,6 +111,10 @@ export interface Project {
   built: string;
   result: { value: string; unit: string };
   stack: string[];
+  /** Show only the project description and technology chips on the expanded card. */
+  summaryOnly?: boolean;
+  /** Additional compact labeled notes for the expanded card. */
+  details?: { label: string; value: string }[];
   /** deployed app: shows the LIVE sticker and a "Live" link */
   live?: string;
   /** demo video, for projects without a deployed app */
